@@ -67,9 +67,20 @@ pub fn load_themes(cli_theme: Option<&str>) -> Result<ThemeSet, String> {
     load_themes_at(&home, cli_theme)
 }
 
+/// `~/.config/imgterm/config.toml`, falling back to the pre-rename
+/// `~/.config/rview/config.toml` when only the legacy file exists.
+fn config_path(home: &Path) -> PathBuf {
+    let current = home.join(".config/imgterm/config.toml");
+    let legacy = home.join(".config/rview/config.toml");
+    if !current.exists() && legacy.exists() {
+        legacy
+    } else {
+        current
+    }
+}
+
 fn load_themes_at(home: &Path, cli_theme: Option<&str>) -> Result<ThemeSet, String> {
-    let config_path = home.join(".config/rview/config.toml");
-    let config = std::fs::read_to_string(config_path)
+    let config = std::fs::read_to_string(config_path(home))
         .ok()
         .and_then(|contents| toml::from_str::<AppConfig>(&contents).ok())
         .unwrap_or_default();
@@ -402,7 +413,7 @@ error = "red"
 "##;
 
     #[test]
-    fn shared_theme_maps_rview_roles() {
+    fn shared_theme_maps_imgterm_roles() {
         let file = toml::from_str::<ThemeFile>(SHARED_THEME).unwrap();
         let theme = Theme::from_file(&file).unwrap();
 
@@ -416,7 +427,7 @@ error = "red"
     #[test]
     fn catalog_is_explicit_and_loading_does_not_rewrite_config() {
         let root = test_root();
-        let config_dir = root.join(".config/rview");
+        let config_dir = root.join(".config/imgterm");
         let themes_dir = root.join("themes");
         std::fs::create_dir_all(&config_dir).unwrap();
         std::fs::create_dir_all(&themes_dir).unwrap();
@@ -442,10 +453,32 @@ error = "red"
         std::fs::remove_dir_all(root).unwrap();
     }
 
+    #[test]
+    fn config_prefers_imgterm_and_falls_back_to_legacy_rview() {
+        let root = test_root();
+        let current = root.join(".config/imgterm/config.toml");
+        let legacy = root.join(".config/rview/config.toml");
+
+        // Neither exists: the new path is the default.
+        assert_eq!(config_path(&root), current);
+
+        // Only the pre-rename config exists: keep using it.
+        std::fs::create_dir_all(legacy.parent().unwrap()).unwrap();
+        std::fs::write(&legacy, "").unwrap();
+        assert_eq!(config_path(&root), legacy);
+
+        // Both exist: the new config wins.
+        std::fs::create_dir_all(current.parent().unwrap()).unwrap();
+        std::fs::write(&current, "").unwrap();
+        assert_eq!(config_path(&root), current);
+
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
     fn test_root() -> PathBuf {
         static NEXT: AtomicU64 = AtomicU64::new(0);
         std::env::temp_dir().join(format!(
-            "rview-theme-test-{}-{}",
+            "imgterm-theme-test-{}-{}",
             std::process::id(),
             NEXT.fetch_add(1, Ordering::Relaxed)
         ))

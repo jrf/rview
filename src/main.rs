@@ -30,7 +30,7 @@ use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
 #[derive(Parser)]
-#[command(name = "rview", version, about = "A fast terminal image viewer")]
+#[command(name = "imgterm", version, about = "A fast terminal image viewer")]
 struct Cli {
     /// Image file(s) or directory to display [default: .]
     files: Vec<PathBuf>,
@@ -1185,7 +1185,7 @@ mod tests {
 
     fn synthetic_tree(test_name: &str) -> (PathBuf, PathBuf) {
         let root = std::env::temp_dir().join(format!(
-            "rview-synthetic-{test_name}-{}",
+            "imgterm-synthetic-{test_name}-{}",
             std::process::id()
         ));
         let child = root.join("synthetic-images");

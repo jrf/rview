@@ -1,4 +1,4 @@
-# rview
+# imgterm
 
 A terminal media viewer for the [Kitty graphics protocol](https://sw.kovidgoyal.net/kitty/graphics-protocol/). It shows a directory as a thumbnail grid, fuzzy-searches filenames, and opens images fullscreen. Video playback is optional.
 
@@ -14,16 +14,16 @@ cargo install --path . --features video   # requires ffmpeg 7+
 ## Usage
 
 ```bash
-rview                                      # current directory
-rview ~/photos
-rview image.png                            # single file opens fullscreen
-rview drawing.svg                          # SVG files also work in the gallery
-rview photo.jpg screenshot.png
-rview -t ~/.config/themes/nord.toml        # theme file, or a catalog name
-rview -j 4 ~/photos                        # decode threads (default: all cores)
+imgterm                                    # current directory
+imgterm ~/photos
+imgterm image.png                          # single file opens fullscreen
+imgterm drawing.svg                        # SVG files also work in the gallery
+imgterm photo.jpg screenshot.png
+imgterm -t ~/.config/themes/nord.toml      # theme file, or a catalog name
+imgterm -j 4 ~/photos                      # decode threads (default: all cores)
 ```
 
-Themes load from `~/.config/rview/config.toml` (`theme`, `theme_catalog`). `-t` overrides the session. `t` previews the catalog; that choice is not written back.
+Themes load from `~/.config/imgterm/config.toml` (`theme`, `theme_catalog`). `-t` overrides the session. `t` previews the catalog; that choice is not written back.
 
 ## Controls
 

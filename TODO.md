@@ -5,7 +5,7 @@
 ## Next
 
 - [ ] Sixel protocol support #feature
-- [ ] Stdin piping support (`curl ... | rview -`) #feature
+- [ ] Stdin piping support (`curl ... | imgterm -`) #feature
 - [ ] Animated GIF playback #feature
 
 ## Later

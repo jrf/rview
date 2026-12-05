@@ -132,7 +132,7 @@ mod tests {
     #[test]
     fn scan_dir_follows_symlinked_files() {
         let root = std::env::temp_dir().join(format!(
-            "rview-synthetic-scanner-symlink-{}",
+            "imgterm-synthetic-scanner-symlink-{}",
             std::process::id()
         ));
         let source = root.join("source");
