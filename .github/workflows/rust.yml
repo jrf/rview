@@ -11,7 +11,12 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
 
     steps:
     - uses: actions/checkout@v4
@@ -22,7 +27,8 @@ jobs:
         toolchain: 1.88.0
         components: rustfmt, clippy
 
-    - name: Install native dependencies
+    - name: Install Linux native dependencies
+      if: runner.os == 'Linux'
       # turbojpeg-sys builds libjpeg-turbo from source (needs cmake + nasm);
       # ffmpeg-next (video feature) needs the FFmpeg dev libraries.
       run: |
@@ -32,6 +38,14 @@ jobs:
           libavutil-dev libavformat-dev libavfilter-dev \
           libavdevice-dev libavcodec-dev libswscale-dev libswresample-dev \
           pkg-config clang
+
+    - name: Install macOS native dependencies
+      if: runner.os == 'macOS'
+      # ffmpeg-next 8 does not build against FFmpeg 9, so use the keg-only
+      # ffmpeg@7 formula and point pkg-config at it.
+      run: |
+        brew install cmake nasm pkgconf ffmpeg@7
+        echo "PKG_CONFIG_PATH=$(brew --prefix ffmpeg@7)/lib/pkgconfig" >> "$GITHUB_ENV"
 
     - name: Format
       run: cargo fmt --all --check
@@ -50,3 +64,14 @@ jobs:
 
     - name: Test (video feature)
       run: cargo test --verbose --features video
+
+  build-check:
+    name: build
+    needs: build
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+    - name: Require all platform builds
+      env:
+        BUILD_RESULT: ${{ needs.build.result }}
+      run: test "$BUILD_RESULT" = success
