@@ -1702,9 +1702,9 @@ fn get_cache_file_path(path: &Path, target_w: u32, target_h: u32) -> Option<Path
     target_h.hash(&mut hasher);
     let filename = format!("{:016x}.png", hasher.finish());
 
-    let cache_dir = ProjectDirs::from("", "", "rview")
+    let cache_dir = ProjectDirs::from("", "", "imgterm")
         .map(|dirs| dirs.cache_dir().to_path_buf())
-        .unwrap_or_else(|| std::env::temp_dir().join("rview-cache"));
+        .unwrap_or_else(|| std::env::temp_dir().join("imgterm-cache"));
 
     Some(cache_dir.join(filename))
 }
@@ -2036,8 +2036,10 @@ mod tests {
 
     #[test]
     fn svg_renders_viewbox_at_target_size_with_straight_alpha() {
-        let path =
-            std::env::temp_dir().join(format!("rview-synthetic-alpha-{}.SVG", std::process::id()));
+        let path = std::env::temp_dir().join(format!(
+            "imgterm-synthetic-alpha-{}.SVG",
+            std::process::id()
+        ));
         fs::write(
             &path,
             r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50">
@@ -2065,7 +2067,7 @@ mod tests {
     #[test]
     fn svg_resolves_images_relative_to_its_directory() {
         let root = std::env::temp_dir().join(format!(
-            "rview-synthetic-svg-resources-{}",
+            "imgterm-synthetic-svg-resources-{}",
             std::process::id()
         ));
         fs::create_dir_all(&root).unwrap();
@@ -2094,7 +2096,7 @@ mod tests {
         use ratatui::layout::Rect;
 
         let root = std::env::temp_dir().join(format!(
-            "rview-synthetic-svg-thumbnail-{}",
+            "imgterm-synthetic-svg-thumbnail-{}",
             std::process::id()
         ));
         fs::create_dir_all(&root).unwrap();
@@ -2132,7 +2134,7 @@ mod tests {
     #[test]
     fn oversized_svg_rejects_intrinsic_decode_but_allows_bounded_rendering() {
         let path = std::env::temp_dir().join(format!(
-            "rview-synthetic-oversized-{}.svg",
+            "imgterm-synthetic-oversized-{}.svg",
             std::process::id()
         ));
         fs::write(
@@ -2199,7 +2201,7 @@ mod tests {
         use std::time::{Duration, Instant};
 
         let path = std::env::temp_dir().join(format!(
-            "rview-synthetic-svg-zoom-detail-{}.svg",
+            "imgterm-synthetic-svg-zoom-detail-{}.svg",
             std::process::id()
         ));
         let mut svg = String::from(
@@ -2245,7 +2247,7 @@ mod tests {
         use ratatui::layout::Rect;
 
         let path = std::env::temp_dir().join(format!(
-            "rview-synthetic-svg-fractional-pan-{}.svg",
+            "imgterm-synthetic-svg-fractional-pan-{}.svg",
             std::process::id()
         ));
         fs::write(
@@ -2332,7 +2334,7 @@ mod tests {
         use ratatui::layout::Rect;
 
         let path = std::env::temp_dir().join(format!(
-            "rview-synthetic-svg-bounded-zoom-{}.svg",
+            "imgterm-synthetic-svg-bounded-zoom-{}.svg",
             std::process::id()
         ));
         fs::write(
@@ -2380,7 +2382,7 @@ mod tests {
     #[test]
     fn malformed_svg_returns_invalid_data() {
         let path = std::env::temp_dir().join(format!(
-            "rview-synthetic-malformed-{}.svg",
+            "imgterm-synthetic-malformed-{}.svg",
             std::process::id()
         ));
         fs::write(&path, "<svg").unwrap();
@@ -2396,7 +2398,7 @@ mod tests {
         // and the pure-Rust fallback reject it. The error must mention both so a
         // turbo-only diagnosis is not silently lost.
         let path = std::env::temp_dir().join(format!(
-            "rview-synthetic-corrupt-{}.jpg",
+            "imgterm-synthetic-corrupt-{}.jpg",
             std::process::id()
         ));
         fs::write(&path, [0xFF, 0xD8, 0xFF, 0xD9]).unwrap();
@@ -2513,7 +2515,7 @@ mod tests {
     #[test]
     fn cache_key_changes_with_dimensions_and_source_size() {
         let source = std::env::temp_dir().join(format!(
-            "rview-synthetic-cache-source-{}.png",
+            "imgterm-synthetic-cache-source-{}.png",
             std::process::id()
         ));
         fs::write(&source, b"synthetic-a").unwrap();

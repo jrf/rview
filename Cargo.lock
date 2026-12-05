@@ -986,6 +986,28 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "40fac9d56ed6437b198fddba683305e8e2d651aa42647f00f5ae542e7f5c94a2"
 
 [[package]]
+name = "imgterm"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "clap",
+ "crossterm 0.29.0",
+ "directories",
+ "fast_image_resize",
+ "ffmpeg-next",
+ "image",
+ "lru",
+ "nucleo-matcher",
+ "ratatui",
+ "rayon",
+ "resvg",
+ "serde",
+ "toml",
+ "trash",
+ "turbojpeg",
+]
+
+[[package]]
 name = "indexmap"
 version = "2.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1822,28 +1844,6 @@ name = "rustversion"
 version = "1.0.22"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b39cdef0fa800fc44525c84ccb54a029961a8215f9619753635a9c0d2538d46d"
-
-[[package]]
-name = "rview"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "clap",
- "crossterm 0.29.0",
- "directories",
- "fast_image_resize",
- "ffmpeg-next",
- "image",
- "lru",
- "nucleo-matcher",
- "ratatui",
- "rayon",
- "resvg",
- "serde",
- "toml",
- "trash",
- "turbojpeg",
-]
 
 [[package]]
 name = "ryu"
